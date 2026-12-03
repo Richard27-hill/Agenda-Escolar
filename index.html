@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="Agenda escolar de horarios y actividades. Escuela Técnica Nueva Venezuela · Fe y Alegría · San Francisco - Zulia.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Agenda Escolar">
+<meta name="format-detection" content="telephone=no">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>Agenda Escolar - BY: Richard Colina</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Cpath%20d='M32%2058C32%2058%206%2040%206%2024a14%2014%200%200%201%2026-7%2014%2014%200%200%201%2026%207c0%2016-26%2034-26%2034z'%20fill='%23ff0000'/%3E%3C/svg%3E">
+<style>
+html[data-theme="dark"]{--bg:#000;--surface:#0c0c0c;--surface-2:#141414;--border:#222;--accent:#f00;--accent-soft:rgba(255,0,0,.14);--warn-bg:rgba(255,165,0,.12);--warn-border:#f90;--warn-text:#fb3;--text:#f2f2f2;--muted:#8c8c8c;--empty:#2a2a2a}
+html[data-theme="light"]{--bg:#f5f5f5;--surface:#fff;--surface-2:#efefef;--border:#d8d8d8;--accent:#d40000;--accent-soft:rgba(212,0,0,.1);--warn-bg:rgba(217,119,6,.12);--warn-border:#d97706;--warn-text:#92400e;--text:#141414;--muted:#595959;--empty:#ccc}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%;background-color:var(--bg);color:var(--text)}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.45;padding:16px 14px 44px;max-width:1200px;margin:0 auto}
+header,.card,.alert-banner,.shortcut-help,.m-block,.task-item,select,input,button{background-color:var(--surface);color:var(--text)}
+header{border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin-bottom:14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand .logo{width:46px;height:46px;flex-shrink:0;border-radius:8px;background:#0a0a0a;padding:4px;object-fit:contain}
+h1{font-size:1.35rem;font-weight:700;line-height:1.2}
+.byline{font-family:"Consolas","Courier New",monospace;font-size:.82rem;color:var(--accent);font-weight:700}
+.school-sub{font-size:.8rem;color:var(--muted)}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.btn-ghost{background-color:var(--surface-2);color:var(--text);border:1px solid var(--border);border-radius:7px;padding:8px 12px;font-size:.85rem;font-weight:600;cursor:pointer}
+.btn-ghost:hover{border-color:var(--accent)}
+.alert-banner{display:none;background-color:var(--warn-bg);border:1px solid var(--warn-border);color:var(--warn-text);border-radius:8px;padding:10px 14px;margin-bottom:16px;font-size:.9rem;font-weight:600;justify-content:space-between;align-items:center;gap:10px}
+.alert-banner.visible{display:flex}
+.shortcut-help{display:none;border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:8px;padding:12px 14px;margin-bottom:16px;font-size:.85rem;color:var(--muted)}
+.shortcut-help.visible{display:block}
+.shortcut-help strong{color:var(--text)}
+.layout{display:grid;grid-template-columns:1fr 350px;gap:18px;align-items:start}
+.card{border:1px solid var(--border);border-radius:10px;padding:16px}
+.card-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.schedule-select-wrap{min-width:240px}
+.section-title{font-family:"Consolas","Courier New",monospace;font-size:.88rem;text-transform:uppercase;letter-spacing:.8px;color:var(--accent);font-weight:700}
+.schedule-meta{font-size:.82rem;color:var(--muted);margin-bottom:12px;font-family:"Consolas","Courier New",monospace}
+.schedule-meta strong{color:var(--text)}
+table{width:100%;border-collapse:collapse;font-size:.78rem;min-width:720px;background-color:var(--surface)}
+th,td{border:1px solid var(--border);padding:6px 8px;text-align:center;vertical-align:middle}
+th{background-color:var(--surface-2);color:var(--accent);font-family:"Consolas",monospace}
+td.hora{font-family:"Consolas",monospace;color:var(--muted);white-space:nowrap;width:96px}
+td.receso{background-color:var(--accent-soft);color:var(--accent);font-family:"Consolas",monospace;font-weight:700;letter-spacing:2px;padding:4px}
+.materia{font-weight:600;display:block}
+.prof{font-size:.72rem;color:var(--muted);display:block}
+.empty{color:var(--empty)}
+.mobile-schedule{display:none}
+.day-tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:12px}
+.day-tab{background-color:var(--bg);border:1px solid var(--border);color:var(--muted);padding:8px 4px;border-radius:6px;font-family:"Consolas",monospace;font-size:.76rem;font-weight:700;cursor:pointer}
+.day-tab.active{background-color:var(--accent-soft);border-color:var(--accent);color:var(--text)}
+.mobile-blocks{display:flex;flex-direction:column;gap:8px}
+.m-block{background-color:var(--bg);border:1px solid var(--border);border-radius:7px;padding:10px 12px}
+.m-block.receso{background-color:var(--accent-soft);border-color:var(--accent);display:flex;justify-content:space-between;color:var(--accent);font-family:"Consolas",monospace;font-size:.78rem;font-weight:700;padding:7px 12px}
+.m-time{font-family:"Consolas",monospace;font-size:.74rem;color:var(--accent);display:block}
+.m-subject{font-weight:600;font-size:.9rem;display:block}
+.m-prof{font-size:.76rem;color:var(--muted);display:block}
+.task-form{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+select,input[type="text"],input[type="date"],input[type="search"]{width:100%;background-color:var(--bg);border:1px solid var(--border);color:var(--text);padding:10px;border-radius:7px;font-size:15px;outline:none}
+select:focus,input:focus{border-color:var(--accent)}
+.btn-add{background-color:var(--accent);color:#fff;border:none;padding:11px;border-radius:7px;font-weight:700;font-size:.92rem;cursor:pointer}
+.task-tools{display:flex;gap:8px;margin-bottom:12px}
+.task-list{list-style:none;display:flex;flex-direction:column;gap:9px}
+.task-item{background-color:var(--bg);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:7px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.task-item.urgent{border-left-color:var(--warn-border)}
+.task-item.done{opacity:.45;border-left-color:var(--muted)}
+.task-item.done .task-text{text-decoration:line-through}
+.task-info{flex:1;cursor:pointer}
+.task-tag{font-family:"Consolas",monospace;font-size:.72rem;color:var(--accent);display:block}
+.task-text{font-size:.9rem;word-break:break-word}
+.task-date{font-size:.74rem;color:var(--muted);display:block;margin-top:2px}
+.task-date.due-soon{color:var(--warn-text);font-weight:700}
+.btn-del{background-color:var(--surface-2);border:1px solid var(--border);color:var(--muted);border-radius:6px;width:32px;height:32px;cursor:pointer;flex-shrink:0}
+.empty-tasks{text-align:center;color:var(--muted);font-size:.85rem;padding:16px 0}
+@media (max-width:920px){.layout{grid-template-columns:1fr}.desktop-schedule{display:none}.mobile-schedule{display:block}.card-tasks{order:-1}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 200 200" role="img" aria-label="Fe y Alegría" xmlns="http://www.w3.org/2000/svg">
+      <path d="M100 186 C64 160 20 132 20 88 A38 38 0 0 1 100 66 A38 38 0 0 1 180 88 C180 132 136 160 100 186 Z" fill="#ff0000"/>
+      <g fill="#ffffff">
+        <circle cx="55" cy="79" r="11"/><rect x="47" y="90" width="16" height="34" rx="7"/>
+        <circle cx="100" cy="74" r="12"/><rect x="91" y="86" width="18" height="36" rx="8"/>
+        <circle cx="145" cy="79" r="11"/><rect x="137" y="90" width="16" height="34" rx="7"/>
+        <circle cx="78" cy="116" r="5"/><circle cx="122" cy="116" r="5"/>
+      </g>
+      <g stroke="#ffffff" stroke-width="7" stroke-linecap="round" fill="none">
+        <path d="M49 96 L38 116"/><path d="M61 96 L76 114"/><path d="M93 92 L80 114"/>
+        <path d="M107 92 L120 114"/><path d="M139 96 L124 114"/><path d="M151 96 L162 116"/>
+        <path d="M52 121 L48 146"/><path d="M58 121 L62 146"/><path d="M95 119 L91 146"/>
+        <path d="M105 119 L109 146"/><path d="M142 121 L138 146"/><path d="M148 121 L152 146"/>
+      </g>
+      <text x="100" y="163" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="700" fill="#ffffff">FE Y ALEGRÍA</text>
+    </svg>
+    <div>
+      <h1>Agenda Escolar</h1>
+      <div class="byline">BY: Richard Colina</div>
+      <div class="school-sub">Escuela Técnica Nueva Venezuela · Fe y Alegría · San Francisco - Zulia · 2026–2027</div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button type="button" class="btn-ghost" id="installBtn">Acceso directo</button>
+    <button type="button" class="btn-ghost" id="themeBtn" aria-label="Cambiar tema">☀️ Claro</button>
+  </div>
+</header>
+
+<div class="alert-banner" id="pendingAlert">
+  <span id="pendingAlertText"></span>
+  <button type="button" class="btn-ghost" id="dismissAlertBtn">Cerrar</button>
+</div>
+
+<div class="shortcut-help" id="shortcutHelp">
+  <strong>Crear acceso directo:</strong> En Chrome/Edge (PC o Android) abre el menú de opciones y elige <strong>"Instalar aplicación"</strong> o <strong>"Agregar a pantalla principal"</strong>. En Windows también puedes crear un acceso directo en el escritorio apuntando a tu navegador con la dirección de la agenda.
+</div>
+
+<main class="layout">
+  <section class="card">
+    <div class="card-head">
+      <div class="section-title">Horario de Clases</div>
+      <div class="schedule-select-wrap">
+        <select id="scheduleSelect" aria-label="Seleccionar horario">
+          <option value="4u" selected>4to Año Metalmecánica "U" (Principal)</option>
+          <option value="5u">5to Año Metalmecánica "U"</option>
+          <option value="1a">1er Año Metalmecánica "A"</option>
+          <option value="1b">1er Año Metalmecánica "B"</option>
+          <option value="1lab_u">1er Año Laboratorio Clínico "U"</option>
+          <option value="2a">2do Año Metalmecánica "A"</option>
+          <option value="2b">2do Año Metalmecánica "B"</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="schedule-meta" id="scheduleMeta"></div>
+
+    <div class="desktop-schedule">
+      <table>
+        <thead>
+          <tr><th>HORA</th><th>LUNES</th><th>MARTES</th><th>MIÉRCOLES</th><th>JUEVES</th><th>VIERNES</th></tr>
+        </thead>
+        <tbody id="desktopTableBody"></tbody>
+      </table>
+    </div>
+
+    <div class="mobile-schedule">
+      <div class="day-tabs" id="dayTabs">
+        <button type="button" class="day-tab" data-day="lunes">LUN</button>
+        <button type="button" class="day-tab" data-day="martes">MAR</button>
+        <button type="button" class="day-tab" data-day="miercoles">MIÉ</button>
+        <button type="button" class="day-tab" data-day="jueves">JUE</button>
+        <button type="button" class="day-tab" data-day="viernes">VIE</button>
+      </div>
+      <div class="mobile-blocks" id="mobileBlocks"></div>
+    </div>
+  </section>
+
+  <aside class="card card-tasks">
+    <div class="card-head">
+      <div class="section-title">Actividades Pendientes</div>
+    </div>
+
+    <form class="task-form" id="taskForm">
+      <select id="subjectInput" required>
+        <option value="Mantenimiento, Máquinas y Herramientas">Mantenimiento, Máquinas y Herramientas</option>
+        <option value="Matemática (Ciencias II)">Matemática (Ciencias II)</option>
+        <option value="Biología, Ambiente y Tecnología (Ciencias I)">Biología, Ambiente y Tecnología (Ciencias I)</option>
+        <option value="Valores y Ciudadanía">Valores y Ciudadanía</option>
+        <option value="Proyecto de economía socioproductiva y tecnológica">Proyecto de economía socioproductiva y tecnológica</option>
+        <option value="Geografía, Ambiente y Tecnología (Sociales)">Geografía, Ambiente y Tecnología (Sociales)</option>
+        <option value="Orientación y Vinculación Sociolaboral">Orientación y Vinculación Sociolaboral</option>
+        <option value="Práctica vocacional (Empleabilidad)">Práctica vocacional (Empleabilidad)</option>
+        <option value="Lengua y Literatura">Lengua y Literatura</option>
+        <option value="Idiomas">Idiomas</option>
+        <option value="Educación Física y deportes">Educación Física y deportes</option>
+        <option value="Administración y Técnicas de Laboratorio">Administración y Técnicas de Laboratorio</option>
+      </select>
+      <input type="text" id="taskInput" placeholder="Actividad o tarea por hacer..." required>
+      <input type="date" id="dateInput">
+      <button type="submit" class="btn-add">Agregar actividad</button>
+    </form>
+
+    <div class="task-tools">
+      <input type="search" id="searchInput" placeholder="Buscar actividad o materia...">
+      <button type="button" class="btn-ghost" id="clearDoneBtn" title="Borrar completadas">Limpiar ✓</button>
+    </div>
+
+    <ul class="task-list" id="taskList"></ul>
+  </aside>
+</main>
+
+<script>
+document.addEventListener("contextmenu",(e)=>e.preventDefault());
+document.addEventListener("selectstart",(e)=>{if(!e.target.closest("input, select, textarea"))e.preventDefault();});
+document.addEventListener("copy",(e)=>{if(!e.target.closest("input, select, textarea"))e.preventDefault();});
+document.addEventListener("keydown",(e)=>{const k=e.key.toLowerCase();if((e.ctrlKey||e.metaKey)&&["c","u","s","a"].includes(k)&&!e.target.closest("input, select, textarea"))e.preventDefault();});
+
+const HORARIOS={
+"4u":{titulo:'4to Año de Metalmecánica "U"',guia:"Greys Babilonia",dias:{
+lunes:[{hora:"7:00 - 8:20",materia:"Mantenimiento, Máquinas y Herramientas",prof:'"VACANTE"'},{hora:"8:20 - 8:40",receso:true},{hora:"8:40 - 9:20",materia:"Mantenimiento, Máquinas y Herramientas",prof:'"VACANTE"'},{hora:"9:20 - 11:20",materia:"Proyecto de economía socioproductiva y tecnológica",prof:'"VACANTE"'},{hora:"11:20 - 12:40",materia:"Práctica vocacional (Empleabilidad)",prof:'"VACANTE"'},{hora:"12:40 - 1:00",receso:true},{hora:"1:00 - 2:20",materia:"Biología, Ambiente y Tecnología (Ciencias I)",prof:"Prof. Joan G."},{hora:"2:20 - 2:40",receso:true},{hora:"2:40 - 6:00",materia:"Biología, Ambiente y Tecnología (Ciencias I)",prof:"Prof. Joan G."}],
+martes:[{hora:"7:00 - 8:20",materia:"Valores y Ciudadanía",prof:"Prof. Belkzalin Prado"},{hora:"8:20 - 8:40",receso:true},{hora:"8:40 - 10:00",materia:"Valores y Ciudadanía",prof:"Prof. Belkzalin Prado"},{hora:"10:00 - 11:20",materia:"Geografía, Ambiente y Tecnología (Sociales)",prof:"Prof. Aglenis G."},{hora:"11:20 - 12:40",empty:true},{hora:"12:40 - 1:00",receso:true},{hora:"1:00 - 2:20",empty:true},{hora:"2:20 - 2:40",receso:true},{hora:"2:40 - 6:00",empty:true}],
+miercoles:[{hora:"7:00 - 8:20",materia:"Mantenimiento, Máquinas y Herramientas",prof:'"VACANTE"'},{hora:"8:20 - 8:40",receso:true},{hora:"8:40 - 9:20",materia:"Mantenimiento, Máquinas y Herramientas",prof:'"VACANTE"'},{hora:"9:20 - 11:20",materia:"Proyecto de economía socioproductiva y tecnológica",prof:'"VACANTE"'},{hora:"11:20 - 12:40",materia:"Práctica vocacional (Empleabilidad)",prof:'"VACANTE"'},{hora:"12:40 - 1:00",receso:true},{hora:"1:00 - 2:20",empty:true},{hora:"2:20 - 2:40",receso:true},{hora:"2:40 - 6:00",empty:true}],
+jueves:[{hora:"7:00 - 8:20",materia:"Matemática (Ciencias II)",prof:"Prof. Joan G."},{hora:"8:20 - 8:40",receso:true},{hora:"8:40 - 10:00",materia:"Matemática (Ciencias II)",prof:"Prof. Joan G."},{hora:"10:00 - 11:20",materia:"Orientación y Vinculación Sociolaboral",prof:"Prof. María Reyes"},{hora:"11:20 - 12:40",empty:true},{hora:"12:40 - 1:00",receso:true},{hora:"1:00 - 2:20",empty:true},{hora:"2:20 - 2:40",receso:true},{hora:"2:40 - 6:00",empty:true}],
+viernes:[{hora:"7:00 - 8:20",materia:"Lengua y Literatura",prof:"Prof. Greys B."},{hora:"8:20 - 8:40",receso:true},{hora:"8:40 - 10:00",materia:"Lengua y Literatura",prof:"Prof. Greys B."},{hora:"10:00 - 11:20",materia:"Idiomas",prof:"Prof. Greys B."},{hora:"11:20 - 12:40",empty:true},{hora:"12:40 - 1:00",receso:true},{hora:"1:00 - 2:20",empty:true},{hora:"2:20 - 2:40",receso:true},{hora:"2:40 - 6:00",empty:true}]}},
+"5u":{titulo:'5to Año de Metalmecánica "U"',guia:"Meibel Arrieta",dias:{
+lunes:[{hora:"7:00 - 8:20",empty:true},{hora:"8:20 - 8:40",receso:true},{hora:"8:40 - 12:40",empty:true},{hora:"12:40 - 1:00",receso:true},{hora:"1:00 - 2:20",materia:"Matemática (Ciencias II)",prof:"Prof. Meibel A."},{hora:"2:20 - 2:40",receso:true},{hora:"2:40 - 4:00",materia:"Matemática (Ciencias II)",prof:"Prof. Meibel A."},{hora:"4:00 - 5:20",empty:true}],
+martes:[{hora:"7:00 - 8:20",materia:"Mantenimiento, Máquinas y Herramientas",prof:'"VACANTE"'},{hora:"8:20 - 8:40",receso:true},{hora:"8:40 - 9:20",materia:"Mantenimiento, Máquinas y Herramientas",prof:'"VACANTE"'},{hora:"9:20 - 11:20",materia:"Proyecto de economía socioproductiva y tecnológica",prof:'"VACANTE"'},{hora:"11:20 - 12:40",materia:"Práctica vocacional (Empleabilidad)",prof:'"VACANTE"'},{hora:"12:40 - 1:00",receso:true},{hora:"1:00 - 2:20",empty:true},{hora:"2:20 - 2:40",receso:true},{hora:"2:40 - 5:20",empty:true}],
+miercoles:[{hora:"7:00 - 8:20",empty:true},{hora:"8:20 - 8:40",receso:true},{hora:"8:40 - 12:40",empty:true},{hora:"12:40 - 1:00",receso:true},{hora:"1:00 - 2:20",materia:"Valores y Ciudadanía",prof:'"VACANTE"'},{hora:"2:20 - 2:40",receso:true},{hora:"2:40 - 4:00",materia:"Valores y Ciudadanía",prof:'"VACANTE"'},{hora:"4:00 - 5:20",materia:"Orientación y Vinculación Sociolaboral",prof:"Prof. Meibel A."}],
+jueves:[{hora:"7:00 - 8:20",materia:"Mantenimiento, Máquinas y Herramientas",prof:'"VACANTE"'},{hora:"8:20 - 8:40",receso:true},{hora:"8:40 - 9:20",materia:"Mantenimiento, Máquinas y Herramientas",prof:'"VACANTE"'},{hora:"9:20 - 11:20",materia:"Proyecto de economía socioproductiva y tecnológica",prof:'"VACANTE"'},{hora:"11:20 - 12:40",materia:"Práctica vocacional (Empleabilidad)",prof:'"VACANTE"'},{hora:"12:40 - 1:00",receso:true},{hora:"1:00 - 2:20",materia:"Lengua y Literatura",prof:"Prof. Greys B."},{hora:"2:20 - 2:40",receso:true},{hora:"2:40 - 4:00",materia:"Lengua y Literatura",prof:"Prof. Greys B."},{hora:"4:00 - 5:20",materia:"Idiomas",prof:"Prof. Greys B."}],
+viernes:[{hora:"7:00 - 8:20",materia:"Biología, Ambiente y Tecnología (Ciencias I)",prof:"Prof. Aldrin M."},{hora:"8:20 - 8:40",receso:true},{hora:"8:40 - 11:20",materia:"Biología, Ambiente y Tecnología (Ciencias I)",prof:"Prof. Aldrin M."},{hora:"11:20 - 12:40",materia:"Geografía, Ambiente y Tecnología (Sociales)",prof:"Prof. Aldrin M."},{hora:"12:40 - 1:00",receso:true},{hora:"1:00 - 2:20",materia:"Valores y Ciudadanía",prof:"Prof. María R."},{hora:"2:20 - 2:40",receso:true},{hora:"2:40 - 4:00",materia:"Valores y Ciudadanía",prof:"Prof. María R."},{hora:"4:00 - 5:20",empty:true}]}},
+"1a":{titulo:'1er Año de Metalmecánica "A"',guia:"Wilfredo Valera",dias:{
+lunes:[{hora:"7:00 - 8:20",materia:"Lengua y Literatura",prof:"Prof. Greys B."},{hora:"8:20 - 8:40",receso:true},{hora:"8:40 - 10:00",materia:"Lengua y Literatura",prof:"Prof. Greys B."},{hora:"10:00 - 11:20",materia:"Idiomas",prof:"Prof. Greys B."},{hora:"11:20 - 12:40",materia:"Geografía, Ambiente y Tecnología (Sociales)",prof:"Prof. Viadila D."},{hora:"12:40 - 1:00",receso:true},{hora:"1:00 - 2:20",materia:"Matemática (Ciencias II)",prof:"Prof. Wilfredo V."},{hora:"2:20 - 2:40",receso:true},{hora:"2:40 - 4:00",materia:"Matemática (Ciencias II)",prof:"Prof. Wilfredo V."}],
+martes:[{hora:"7:00 - 8:20",materia:"Biología, Ambiente y Tecnología (Ciencias I)",prof:"Prof. Elsa Parra"},{hora:"8:20 - 8:40",receso:true},{hora:"8:40 - 10:00",materia:"Biología, Ambiente y Ciudadanía (Ciencias I)",prof:"Prof. Elsa Parra"},{hora:"10:00 - 11:20",materia:"Educación Física y deportes",prof:"Prof. Elsa Parra"},{hora:"11:20 - 12:40",materia:"Orientación y Vinculación Sociolaboral",prof:"Prof. Leoneivis R."},{hora:"12:40 - 1:00",receso:true},{hora:"1:00 - 2:20",empty:true},{hora:"2:20 - 2:40",receso:true},{hora:"2:40 - 4:00",empty:true}],
+miercoles:[{hora:"7:00 - 8:20",materia:"Valores y Ciudadanía",prof:"Prof. Belkzalin P."},{hora:"8:20 - 8:40",receso:true},{hora:"8:40 - 10:00",materia:"Valores y Ciudadanía",prof:"Prof. Belkzalin P."},{hora:"10:00 - 12:40",empty:true},{hora:"12:40 - 1:00",receso:true},{hora:"1:00 - 2:20",empty:true},{hora:"2:20 - 2:40",receso:true},{hora:"2:40 - 4:00",empty:true}],
+jueves:[{hora:"7:00 - 8:20",materia:"Mantenimiento, Máquinas y Herramientas",prof:'"VACANTE"'},{hora:"8:20 - 8:40",receso:true},{hora:"8:40 - 9:20",materia:"Mantenimiento, Máquinas y Herramientas",prof:'"VACANTE"'},{hora:"9:20 - 11:20",materia:"Proyecto de economía socioproductiva y tecnológica",prof:'"VACANTE"'},{hora:"11:20 - 12:40",materia:"Práctica vocacional (Empleabilidad)",prof:'"VACANTE"'},{hora:"12:40 - 1:00",receso:true},{hora:"1:00 - 2:20",empty:true},{hora:"2:20 - 2:40",receso:true},{hora:"2:40 - 4:00",empty:true}],
+viernes:[{hora:"7:00 - 8:20",materia:"Mantenimiento, Máquinas y Herramientas",prof:'"VACANTE"'},{hora:"8:20 - 8:40",receso:true},{hora:"8:40 - 9:20",materia:"Mantenimiento, Máquinas y Herramientas",prof:'"VACANTE"'},{hora:"9:20 - 11:20",materia:"Proyecto de economía socioproductiva y tecnológica",prof:'"VACANTE"'},{hora:"11:20 - 12:40",materia:"Práctica vocacional (Empleabilidad)",prof:'"VACANTE"'},{hora:"12:40 - 1:00",receso:true},{hora:"1:00 - 2:20",empty:true},{hora:"2:20 - 2:40",receso:true},{hora:"2:40 - 4:00",empty:true}]}},
+"1b":{titulo:'1er Año de Metalmecánica "B"',guia:"Elsa Parra",dias:{
+lunes:[{hora:"7:00 - 8:20",materia:"Biología, Ambiente y Tecnología (Ciencias I)",prof:"Prof. Elsa Parra"},{hora:"8:20 - 8:40",receso:true},{hora:"8:40 - 10:00",materia:"Biología, Ambiente y Tecnología (Ciencias I)",prof:"Prof. Elsa Parra"},{hora:"10:00 - 11:20",materia:"Educación Física y deportes",prof:"Prof. Elsa P."},{hora:"11:20 - 12:40",empty:true},{hora:"12:40 - 1:00",receso:true},{hora:"1:00 - 2:20",empty:true},{hora:"2:20 - 2:40",receso:true},{hora:"2:40 - 6:00",empty:true}],
+martes:[{hora:"7:00 - 8:20",materia:"Lengua y Literatura",prof:"Prof. Greys B."},{hora:"8:20 - 8:40",receso:true},{hora:"8:40 - 10:00",materia:"Lengua y Literatura",prof:"Prof. Greys B."},{hora:"10:00 - 11:20",materia:"Idiomas",prof:"Prof. Greys B."},{hora:"11:20 - 12:40",materia:"Geografía, Ambiente y Tecnología (Sociales)",prof:"Prof. Viadila D."},{hora:"12:40 - 1:00",receso:true},{hora:"1:00 - 2:20",materia:"Valores y Ciudadanía",prof:"Prof. Belkzalin P."},{hora:"2:20 - 2:40",receso:true},{hora:"2:40 - 4:00",materia:"Valores y Ciudadanía",prof:"Prof. Belkzalin P."},{hora:"4:00 - 6:00",empty:true}],
+miercoles:[{hora:"7:00 - 8:20",empty:true},{hora:"8:20 - 8:40",receso:true},{hora:"8:40 - 12:40",empty:true},{hora:"12:40 - 1:00",receso:true},{hora:"1:00 - 2:20",materia:"Matemática (Ciencias II)",prof:"Prof. Wilfredo V."},{hora:"2:20 - 2:40",receso:true},{hora:"2:40 - 4:00",materia:"Matemática (Ciencias II)",prof:"Prof. Wilfredo V."},{hora:"4:00 - 5:20",materia:"Orientación y Vinculación Sociolaboral",prof:"Prof. Leoneivis R."},{hora:"5:20 - 6:00",empty:true}],
+jueves:[{hora:"7:00 - 8:20",empty:true},{hora:"8:20 - 8:40",receso:true},{hora:"8:40 - 12:40",empty:true},{hora:"12:40 - 1:00",receso:true},{hora:"1:00 - 2:20",materia:"Mantenimiento, Máquinas y Herramientas",prof:"Prof. Meibel A."},{hora:"2:20 - 2:40",receso:true},{hora:"2:40 - 3:20",materia:"Mantenimiento, Máquinas y Herramientas",prof:"Prof."},{hora:"3:20 - 4:40",materia:"Proyecto de economía socioproductiva y tecnológica",prof:"Prof. Meibel A."},{hora:"4:40 - 6:00",materia:"Práctica vocacional (Empleabilidad)",prof:"Prof. Meibel A."}],
+viernes:[{hora:"7:00 - 8:20",empty:true},{hora:"8:20 - 8:40",receso:true},{hora:"8:40 - 12:40",empty:true},{hora:"12:40 - 1:00",receso:true},{hora:"1:00 - 2:20",materia:"Mantenimiento, Máquinas y Herramientas",prof:"Prof. Meibel A."},{hora:"2:20 - 2:40",receso:true},{hora:"2:40 - 3:20",materia:"Mantenimiento, Máquinas y Herramientas",prof:"Prof."},{hora:"3:20 - 4:40",materia:"Proyecto de economía socioproductiva y tecnológica",prof:"Prof. Meibel A."},{hora:"4:40 - 6:00",materia:"Práctica vocacional (Empleabilidad)",prof:"Prof. Meibel A."}]}},
+"1lab_u":{titulo:'1er Año de Laboratorio Clínico "U"',guia:"Aglenis González",dias:{
+lunes:[{hora:"7:00 - 8:20",empty:true},{hora:"8:20 - 8:40",receso:true},{hora:"8:40 - 12:40",empty:true},{hora:"12:40 - 1:00",receso:true},{hora:"1:00 - 2:20",materia:"Administración y Técnicas de Laboratorio",prof:"Prof. Aglenis G."},{hora:"2:20 - 2:40",receso:true},{hora:"2:40 - 3:20",materia:"Administración y Técnicas de Laboratorio",prof:""},{hora:"3:20 - 4:40",materia:"Proyecto de economía socioproductiva y tecnológica",prof:"Prof. Aglenis G."},{hora:"4:40 - 6:00",materia:"Práctica vocacional (Empleabilidad)",prof:"Prof. Aglenis G."}],
+martes:[{hora:"7:00 - 8:20",empty:true},{hora:"8:20 - 8:40",receso:true},{hora:"8:40 - 12:40",empty:true},{hora:"12:40 - 1:00",receso:true},{hora:"1:00 - 2:20",materia:"Administración y Técnicas de Laboratorio",prof:"Prof. Aglenis G."},{hora:"2:20 - 2:40",receso:true},{hora:"2:40 - 3:20",materia:"Administración y Técnicas de Laboratorio",prof:""},{hora:"3:20 - 4:40",materia:"Proyecto de economía socioproductiva y tecnológica",prof:"Prof. Aglenis G."},{hora:"4:40 - 6:00",materia:"Práctica vocacional (Empleabilidad)",prof:"Prof. Aglenis G."}],
+miercoles:[{hora:"7:00 - 8:20",materia:"Lengua y Literatura",prof:"Prof. Greys B."},{hora:"8:20 - 8:40",receso:true},{hora:"8:40 - 10:00",materia:"Lengua y Literatura",prof:"Prof. Greys B."},{hora:"10:00 - 11:20",materia:"Idiomas",prof:"Prof. Greys B."},{hora:"11:20 - 12:40",materia:"Geografía, Ambiente y Tecnología (Sociales)",prof:"Prof. Viadila D."},{hora:"12:40 - 1:00",receso:true},{hora:"1:00 - 2:20",materia:"Orientación y Vinculación Sociolaboral",prof:"Prof. Loxiynes A."},{hora:"2:20 - 2:40",receso:true},{hora:"2:40 - 6:00",empty:true}],
+jueves:[{hora:"7:00 - 8:20",materia:"Biología, Ambiente y Tecnología (Ciencias I)",prof:"Prof. Elsa Parra"},{hora:"8:20 - 8:40",receso:true},{hora:"8:40 - 10:00",materia:"Biología, Ambiente y Tecnología (Ciencias I)",prof:"Prof. Elsa Parra"},{hora:"10:00 - 11:20",materia:"Educación Física y deportes",prof:"Prof. Elsa Parra"},{hora:"11:20 - 12:40",materia:"Valores y Ciudadanía",prof:"Prof. María R."},{hora:"12:40 - 1:00",receso:true},{hora:"1:00 - 2:20",materia:"Valores y Ciudadanía",prof:"Prof. María R."},{hora:"2:20 - 2:40",receso:true},{hora:"2:40 - 6:00",empty:true}],
+viernes:[{hora:"7:00 - 8:20",empty:true},{hora:"8:20 - 8:40",receso:true},{hora:"8:40 - 12:40",empty:true},{hora:"12:40 - 1:00",receso:true},{hora:"1:00 - 2:20",materia:"Matemática (Ciencias II)",prof:"Prof. Wilfredo V."},{hora:"2:20 - 2:40",receso:true},{hora:"2:40 - 4:00",materia:"Matemática (Ciencias II)",prof:"Prof. Wilfredo V."},{hora:"4:00 - 6:00",empty:true}]}},
+"2a":{titulo:'2do Año de Metalmecánica "A"',guia:"Loxiynes Añez",dias:{
+lunes:[{hora:"7:00 - 8:20",materia:"Lengua y Literatura",prof:"Prof. Viadila D."},{hora:"8:20 - 8:40",receso:true},{hora:"8:40 - 10:00",materia:"Lengua y Literatura",prof:"Prof. Viadila D."},{hora:"10:00 - 11:20",materia:"Idiomas",prof:"Prof. Viadila D."},{hora:"11:20 - 12:40",empty:true},{hora:"12:40 - 1:00",receso:true},{hora:"1:00 - 2:20",empty:true},{hora:"2:20 - 2:40",receso:true},{hora:"2:40 - 4:00",empty:true}],
+martes:[{hora:"7:00 - 8:20",materia:"Biología, Ambiente y Tecnología (Ciencias I)",prof:"Prof. Leoneivis R."},{hora:"8:20 - 8:40",receso:true},{hora:"8:40 - 10:00",materia:"Biología, Ambiente y Tecnología (Ciencias I)",prof:"Prof. Leoneivis R."},{hora:"10:00 - 11:20",materia:"Educación Física y deportes",prof:"Prof. Leoneivis R."},{hora:"11:20 - 12:40",materia:"Valores y Ciudadanía",prof:"Prof. María R."},{hora:"12:40 - 1:00",receso:true},{hora:"1:00 - 2:20",materia:"Valores y Ciudadanía",prof:"Prof. María R."},{hora:"2:20 - 2:40",receso:true},{hora:"2:40 - 4:00",empty:true}],
+miercoles:[{hora:"7:00 - 8:20",materia:"Mantenimiento, Máquinas y Herramientas",prof:"Prof. Loxiynes A."},{hora:"8:20 - 8:40",receso:true},{hora:"8:40 - 9:20",materia:"Mantenimiento, Máquinas y Herramientas",prof:"Prof."},{hora:"9:20 - 11:20",materia:"Proyecto de economía socioproductiva y tecnológica",prof:"Prof. Loxiynes A."},{hora:"11:20 - 12:40",materia:"Práctica vocacional (Empleabilidad)",prof:"Prof. Loxiynes A."},{hora:"12:40 - 1:00",receso:true},{hora:"1:00 - 2:20",materia:"Matemática (Ciencias II)",prof:"Prof. Joan G."},{hora:"2:20 - 2:40",receso:true},{hora:"2:40 - 4:00",materia:"Matemática (Ciencias II)",prof:"Prof. Joan G."}],
+jueves:[{hora:"7:00 - 8:20",materia:"Mantenimiento, Máquinas y Herramientas",prof:"Prof. Loxiynes A."},{hora:"8:20 - 8:40",receso:true},{hora:"8:40 - 9:20",materia:"Mantenimiento, Máquinas y Herramientas",prof:"Prof."},{hora:"9:20 - 11:20",materia:"Proyecto de economía socioproductiva y tecnológica",prof:"Prof. Loxiynes A."},{hora:"11:20 - 12:40",materia:"Práctica vocacional (Empleabilidad)",prof:"Prof. Loxiynes A."},{hora:"12:40 - 1:00",receso:true},{hora:"1:00 - 2:20",empty:true},{hora:"2:20 - 2:40",receso:true},{hora:"2:40 - 4:00",empty:true}],
+viernes:[{hora:"7:00 - 8:20",materia:"Geografía, Ambiente y Tecnología (Sociales)",prof:"Prof. Viadila D."},{hora:"8:20 - 8:40",receso:true},{hora:"8:40 - 11:20",materia:"Orientación y Vinculación Sociolaboral",prof:"Prof. María Reyes"},{hora:"11:20 - 12:40",empty:true},{hora:"12:40 - 1:00",receso:true},{hora:"1:00 - 2:20",empty:true},{hora:"2:20 - 2:40",receso:true},{hora:"2:40 - 4:00",empty:true}]}},
+"2b":{titulo:'2do Año de Metalmecánica "B"',guia:"Leoneivis Rodríguez",dias:{
+lunes:[{hora:"7:00 - 8:20",materia:"Mantenimiento, Máquinas y Herramientas",prof:"Prof. Loxiynes A."},{hora:"8:20 - 8:40",receso:true},{hora:"8:40 - 9:20",materia:"Mantenimiento, Máquinas y Herramientas",prof:"Prof. Loxiynes"},{hora:"9:20 - 11:20",materia:"Proyecto de economía socioproductiva y tecnológica",prof:"Prof. Loxiynes A."},{hora:"11:20 - 12:40",materia:"Práctica vocacional (Empleabilidad)",prof:"Prof. Loxiynes A."},{hora:"12:40 - 1:00",receso:true},{hora:"1:00 - 2:20",empty:true},{hora:"2:20 - 2:40",receso:true},{hora:"2:40 - 4:00",empty:true}],
+martes:[{hora:"7:00 - 8:20",materia:"Mantenimiento, Máquinas y Herramientas",prof:"Prof. Loxiynes A."},{hora:"8:20 - 8:40",receso:true},{hora:"8:40 - 9:20",materia:"Mantenimiento, Máquinas y Herramientas",prof:"Prof. Loxiynes"},{hora:"9:20 - 11:20",materia:"Proyecto de economía socioproductiva y tecnológica",prof:"Prof. Loxiynes A."},{hora:"11:20 - 12:40",materia:"Práctica vocacional (Empleabilidad)",prof:"Prof. Loxiynes A."},{hora:"12:40 - 1:00",receso:true},{hora:"1:00 - 2:20",empty:true},{hora:"2:20 - 2:40",receso:true},{hora:"2:40 - 4:00",empty:true}],
+miercoles:[{hora:"7:00 - 8:20",materia:"Lengua y Literatura",prof:"Prof. Viadila D."},{hora:"8:20 - 8:40",receso:true},{hora:"8:40 - 10:00",materia:"Lengua y Literatura",prof:"Prof. Viadila D."},{hora:"10:00 - 11:20",materia:"Idiomas",prof:"Prof. Viadila D."},{hora:"11:20 - 12:40",empty:true},{hora:"12:40 - 1:00",receso:true},{hora:"1:00 - 2:20",empty:true},{hora:"2:20 - 2:40",receso:true},{hora:"2:40 - 4:00",empty:true}],
+jueves:[{hora:"7:00 - 8:20",empty:true},{hora:"8:20 - 8:40",receso:true},{hora:"8:40 - 10:00",materia:"Orientación y Vinculación Sociolaboral",prof:"Prof. María Reyes"},{hora:"10:00 - 12:40",materia:"Matemática (Ciencias II)",prof:"Prof. Joan G."},{hora:"12:40 - 1:00",receso:true},{hora:"1:00 - 2:20",empty:true},{hora:"2:20 - 2:40",receso:true},{hora:"2:40 - 4:00",empty:true}],
+viernes:[{hora:"7:00 - 8:20",materia:"Biología, Ambiente y Tecnología (Ciencias I)",prof:"Prof. Leoneivis R."},{hora:"8:20 - 8:40",receso:true},{hora:"8:40 - 10:00",materia:"Biología, Ambiente y Tecnología (Ciencias I)",prof:"Prof. Leoneivis R."},{hora:"10:00 - 11:20",materia:"Educación Física y deportes",prof:"Prof. Leoneivis R."},{hora:"11:20 - 12:40",materia:"Geografía, Ambiente y Tecnología (Sociales)",prof:"Prof. Viadila D."},{hora:"12:40 - 1:00",receso:true},{hora:"1:00 - 2:20",materia:"Valores y Ciudadanía",prof:"Prof. Belkzalin P."},{hora:"2:20 - 2:40",receso:true},{hora:"2:40 - 4:00",materia:"Valores y Ciudadanía",prof:"Prof. Belkzalin P."}]}}
+};
+
+const THEME_KEY="agenda_richard_theme",TASKS_KEY="agenda_escolar_richard_colina_tareas",SCHED_KEY="agenda_richard_selected_sched";
+const themeBtn=document.getElementById("themeBtn"),scheduleSelect=document.getElementById("scheduleSelect"),scheduleMeta=document.getElementById("scheduleMeta"),desktopTableBody=document.getElementById("desktopTableBody"),dayTabs=document.querySelectorAll(".day-tab"),mobileBlocks=document.getElementById("mobileBlocks");
+const diasOrden=["lunes","martes","miercoles","jueves","viernes"];
+let currentDay=["lunes","lunes","martes","miercoles","jueves","viernes","lunes"][new Date().getDay()];
+
+function applyTheme(t){const s=t==="light"?"light":"dark";document.documentElement.setAttribute("data-theme",s);document.body.setAttribute("data-theme",s);try{localStorage.setItem(THEME_KEY,s);}catch(_){}themeBtn.textContent=s==="dark"?"☀️ Claro":"🌙 Oscuro";}
+applyTheme((()=>{try{return localStorage.getItem(THEME_KEY);}catch(_){return null;}})()||"dark");
+themeBtn.addEventListener("click",()=>{applyTheme(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark");});
+
+let deferredPrompt=null;
+const installBtn=document.getElementById("installBtn"),shortcutHelp=document.getElementById("shortcutHelp");
+window.addEventListener("beforeinstallprompt",(e)=>{e.preventDefault();deferredPrompt=e;});
+installBtn.addEventListener("click",async()=>{if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;}else{shortcutHelp.classList.toggle("visible");}});
+
+function renderCellContent(i){if(!i||i.empty)return '<span class="empty">—</span>';return `<span class="materia">${i.materia}</span>${i.prof?`<span class="prof">${i.prof}</span>`:""}`;}
+
+function renderSchedule(){
+  const key=scheduleSelect.value;
+  try{localStorage.setItem(SCHED_KEY,key);}catch(_){}
+  const data=HORARIOS[key];
+  scheduleMeta.innerHTML=`<strong>${data.titulo}</strong> · Prof. Guía: <strong>${data.guia}</strong>`;
+  const frag=document.createDocumentFragment();
+  data.dias.lunes.forEach((slot,idx)=>{
+    const tr=document.createElement("tr");
+    if(slot.receso){tr.innerHTML=`<td class="hora">${slot.hora}</td><td colspan="5" class="receso">RECESO</td>`;}
+    else{const cols=diasOrden.map(d=>`<td>${renderCellContent(data.dias[d][idx])}</td>`).join("");tr.innerHTML=`<td class="hora">${slot.hora}</td>${cols}`;}
+    frag.appendChild(tr);
+  });
+  desktopTableBody.replaceChildren(frag);
+  renderMobileDay(currentDay);
+}
+
+function renderMobileDay(day){
+  currentDay=day;
+  dayTabs.forEach(b=>b.classList.toggle("active",b.dataset.day===day));
+  const frag=document.createDocumentFragment();
+  (HORARIOS[scheduleSelect.value].dias[day]||[]).forEach(item=>{
+    if(item.empty)return;
+    const div=document.createElement("div");
+    if(item.receso){div.className="m-block receso";div.innerHTML=`<span>${item.hora}</span><span>RECESO</span>`;}
+    else{div.className="m-block";div.innerHTML=`<span class="m-time">${item.hora}</span><span class="m-subject">${item.materia}</span>${item.prof?`<span class="m-prof">${item.prof}</span>`:""}`;}
+    frag.appendChild(div);
+  });
+  mobileBlocks.replaceChildren(frag);
+}
+
+const savedSched=(()=>{try{return localStorage.getItem(SCHED_KEY);}catch(_){return null;}})();
+if(savedSched&&HORARIOS[savedSched])scheduleSelect.value=savedSched;
+scheduleSelect.addEventListener("change",renderSchedule);
+dayTabs.forEach(b=>b.addEventListener("click",()=>renderMobileDay(b.dataset.day)));
+
+const form=document.getElementById("taskForm"),subjectInput=document.getElementById("subjectInput"),taskInput=document.getElementById("taskInput"),dateInput=document.getElementById("dateInput"),searchInput=document.getElementById("searchInput"),clearDoneBtn=document.getElementById("clearDoneBtn"),taskList=document.getElementById("taskList"),pendingAlert=document.getElementById("pendingAlert"),pendingAlertText=document.getElementById("pendingAlertText"),dismissAlertBtn=document.getElementById("dismissAlertBtn");
+let tasks=[];try{tasks=JSON.parse(localStorage.getItem(TASKS_KEY))||[];}catch(_){tasks=[];}
+
+function escapeHTML(s){const p=document.createElement("p");p.textContent=s;return p.innerHTML;}
+function getDueLabel(d){if(!d)return{text:"",urgent:false};const t=new Date();t.setHours(0,0,0,0);const[y,m,dd]=d.split("-").map(Number);const due=new Date(y,m-1,dd);const diff=Math.round((due-t)/86400000);if(diff<0)return{text:`Vencida (${d})`,urgent:true};if(diff===0)return{text:`Entrega HOY (${d})`,urgent:true};if(diff===1)return{text:`Entrega MAÑANA (${d})`,urgent:true};return{text:`Entrega: ${d}`,urgent:false};}
+
+function updatePendingAlert(){
+  const pending=tasks.filter(t=>!t.done);
+  const urgent=pending.filter(t=>getDueLabel(t.date).urgent).length;
+  if(pending.length>0){const extra=urgent>0?` (${urgent} por vencer o de hoy)`:"";pendingAlertText.textContent=`Aviso: tienes ${pending.length} ${pending.length===1?"actividad pendiente":"actividades pendientes"}${extra}.`;pendingAlert.classList.add("visible");}
+  else pendingAlert.classList.remove("visible");
+}
+
+function saveAndRender(){
+  try{localStorage.setItem(TASKS_KEY,JSON.stringify(tasks));}catch(_){}
+  const q=searchInput.value.trim().toLowerCase();
+  const filtered=tasks.map((t,i)=>({...t,idx:i})).filter(t=>!q||t.text.toLowerCase().includes(q)||t.subject.toLowerCase().includes(q)).sort((a,b)=>Number(a.done)-Number(b.done));
+  const frag=document.createDocumentFragment();
+  if(filtered.length===0){const d=document.createElement("div");d.className="empty-tasks";d.textContent=q?"No hay actividades que coincidan.":"Sin actividades pendientes en este dispositivo.";frag.appendChild(d);}
+  else filtered.forEach(t=>{
+    const due=!t.done?getDueLabel(t.date):{text:t.date?`Entrega: ${t.date}`:"",urgent:false};
+    const li=document.createElement("li");
+    li.className=`task-item${t.done?" done":""}${due.urgent?" urgent":""}`;
+    li.innerHTML=`<div class="task-info" onclick="toggleTask(${t.idx})"><span class="task-tag">${escapeHTML(t.subject)}</span><div class="task-text">${escapeHTML(t.text)}</div>${due.text?`<span class="task-date${due.urgent?" due-soon":""}">${escapeHTML(due.text)}</span>`:""}</div><button type="button" class="btn-del" onclick="deleteTask(${t.idx})" aria-label="Eliminar">✕</button>`;
+    frag.appendChild(li);
+  });
+  taskList.replaceChildren(frag);
+  updatePendingAlert();
+}
+
+form.addEventListener("submit",(e)=>{e.preventDefault();const text=taskInput.value.trim();if(!text)return;tasks.unshift({subject:subjectInput.value,text,date:dateInput.value,done:false});taskInput.value="";dateInput.value="";saveAndRender();});
+searchInput.addEventListener("input",saveAndRender);
+clearDoneBtn.addEventListener("click",()=>{tasks=tasks.filter(t=>!t.done);saveAndRender();});
+function toggleTask(i){tasks[i].done=!tasks[i].done;saveAndRender();}
+function deleteTask(i){tasks.splice(i,1);saveAndRender();}
+dismissAlertBtn.addEventListener("click",()=>pendingAlert.classList.remove("visible"));
+
+renderSchedule();
+saveAndRender();
+</script>
+</body>
+</html>
